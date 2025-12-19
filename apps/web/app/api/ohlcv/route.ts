@@ -1,17 +1,20 @@
-import { NextResponse } from 'next/server';
-import { ExchangePriceFetcher } from '@repo/api/fetcher';
+import { NextResponse } from 'next/server'
+import { ExchangePriceFetcher } from '@repo/api/fetcher'
 
 export async function GET(request: Request) {
   try {
-    const { searchParams } = new URL(request.url);
-    const symbol = searchParams.get('symbol') || 'BTC/USDT';
-    const timeframe = searchParams.get('timeframe') || '1h';
-    const limit = parseInt(searchParams.get('limit') || '20');
+    const { searchParams } = new URL(request.url)
+    // symbol: 交易对（默认：BTC/USDT）
+    const symbol = searchParams.get('symbol') || 'BTC/USDT'
+    // timeframe: 时间周期（支持：1m, 5m, 15m, 1h, 4h, 1d 等，默认：1h）
+    const timeframe = searchParams.get('timeframe') || '1h'
+    // limit: 数据条数（默认：20）
+    const limit = parseInt(searchParams.get('limit') || '20')
 
-    const fetcher = new ExchangePriceFetcher({ exchangeName: 'okx' });
-    await fetcher.initialize();
+    const fetcher = new ExchangePriceFetcher({ exchangeName: 'okx' })
+    await fetcher.initialize()
 
-    const ohlcv = await fetcher.getOHLCV(symbol, timeframe, limit);
+    const ohlcv = await fetcher.getOHLCV(symbol, timeframe, limit)
 
     // 格式化数据便于阅读
     const formattedData = ohlcv.map(([timestamp, open, high, low, close, volume]) => ({
@@ -22,7 +25,7 @@ export async function GET(request: Request) {
       low,
       close,
       volume,
-    }));
+    }))
 
     return NextResponse.json({
       success: true,
@@ -30,7 +33,7 @@ export async function GET(request: Request) {
       timeframe,
       count: ohlcv.length,
       data: formattedData,
-    });
+    })
   } catch (error) {
     return NextResponse.json(
       {
@@ -38,6 +41,6 @@ export async function GET(request: Request) {
         error: error instanceof Error ? error.message : '获取 K 线数据失败',
       },
       { status: 500 }
-    );
+    )
   }
 }
