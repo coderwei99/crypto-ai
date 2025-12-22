@@ -27,7 +27,7 @@ export default function Home() {
   const [error, setError] = useState<string | null>(null);
   const [isDark, setIsDark] = useState(false);
 
-  // 从 localStorage 加载暗黑模式偏好
+  // Load dark mode preference from localStorage
   useEffect(() => {
     const savedTheme = localStorage.getItem('theme');
     if (savedTheme === 'dark') {
@@ -37,12 +37,12 @@ export default function Home() {
     }
   }, []);
 
-  // 保存暗黑模式偏好
+  // Save dark mode preference
   useEffect(() => {
     localStorage.setItem('theme', isDark ? 'dark' : 'light');
   }, [isDark]);
 
-  // 主题样式
+  // Theme styles
   const theme = {
     bg: isDark ? '#1a1a1a' : '#ffffff',
     text: isDark ? '#e5e5e5' : '#000000',
@@ -179,7 +179,7 @@ export default function Home() {
       {loading && <p>加载中...</p>}
       {error && <p style={{ color: theme.error }}>错误: {error}</p>}
 
-      {/* 实时价格表格 */}
+      {/* Real-time price table */}
       {priceData && (
         <div style={{ marginBottom: '40px' }}>
           <h2 style={{ marginBottom: '15px' }}>实时价格 (BTC/USDT)</h2>
@@ -231,7 +231,7 @@ export default function Home() {
         </div>
       )}
 
-      {/* K线数据表格 */}
+      {/* K-line data table */}
       {ohlcvData.length > 0 && (
         <div>
           <h2 style={{ marginBottom: '15px' }}>K线数据 (5分钟)</h2>

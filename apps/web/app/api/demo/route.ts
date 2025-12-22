@@ -6,13 +6,13 @@ export async function GET() {
     console.log('\n🎯 执行 basicExample 演示...\n');
     console.log('=== 基础示例：查询 OKX 的 BTC 价格 ===\n');
 
-    // 创建 OKX 交易所实例
+    // Create OKX exchange instance
     const fetcher = new ExchangePriceFetcher({ exchangeName: 'okx' });
 
-    // 初始化（加载市场数据）
+    // Initialize (load market data)
     await fetcher.initialize();
 
-    // 查询 BTC/USDT 现货价格
+    // Query BTC/USDT spot price
     const btcPrice = await fetcher.getPrice('BTC/USDT');
 
     if ('error' in btcPrice) {
@@ -20,7 +20,7 @@ export async function GET() {
       return NextResponse.json({ error: btcPrice.error }, { status: 500 });
     }
 
-    // 在控制台打印详细信息
+    // Print detailed information to console
     console.log(`\n📊 BTC/USDT 实时价格:`);
     console.log(`   最新价: ${btcPrice.last} USDT`);
     console.log(`   买一价: ${btcPrice.bid} USDT`);
@@ -29,7 +29,7 @@ export async function GET() {
     console.log(`   时间戳: ${new Date(btcPrice.timestamp).toLocaleString()}`);
     console.log('\n✅ basicExample 执行完成\n');
 
-    // 返回结果
+    // Return result
     return NextResponse.json({
       success: true,
       data: {

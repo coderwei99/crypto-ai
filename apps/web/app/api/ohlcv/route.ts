@@ -4,11 +4,11 @@ import { ExchangePriceFetcher } from '@repo/api/fetcher'
 export async function GET(request: Request) {
   try {
     const { searchParams } = new URL(request.url)
-    // symbol: 交易对（默认：BTC/USDT）
+    // symbol: Trading pair (default: BTC/USDT)
     const symbol = searchParams.get('symbol') || 'BTC/USDT'
-    // timeframe: 时间周期（支持：1m, 5m, 15m, 1h, 4h, 1d 等，默认：1h）
+    // timeframe: Time period (supported: 1m, 5m, 15m, 1h, 4h, 1d, etc., default: 1h)
     const timeframe = searchParams.get('timeframe') || '1h'
-    // limit: 数据条数（默认：20）
+    // limit: Number of data points (default: 20)
     const limit = parseInt(searchParams.get('limit') || '20')
 
     const fetcher = new ExchangePriceFetcher({ exchangeName: 'okx' })
@@ -16,7 +16,7 @@ export async function GET(request: Request) {
 
     const ohlcv = await fetcher.getOHLCV(symbol, timeframe, limit)
 
-    // 格式化数据便于阅读
+    // Format data for readability
     const formattedData = ohlcv.map(([timestamp, open, high, low, close, volume]) => ({
       time: new Date(timestamp).toLocaleString('zh-CN'),
       timestamp,

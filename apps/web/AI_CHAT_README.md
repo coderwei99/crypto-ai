@@ -1,45 +1,45 @@
-# AI Chat 功能说明
+# AI Chat Feature Documentation
 
-## 功能概述
+## Feature Overview
 
-本项目集成了 Vercel AI SDK，支持与多个 AI 提供商进行对话。
+This project integrates the Vercel AI SDK and supports conversations with multiple AI providers.
 
-**当前支持：**
-- ✅ Google Gemini（已实现）
+**Currently Supported:**
+- ✅ Google Gemini (Implemented)
 
-**计划支持：**
+**Planned Support:**
 - ⏳ OpenAI GPT
 - ⏳ Grok (xAI)
 
 ---
 
-## 快速开始
+## Quick Start
 
-### 1. 配置 API Key
+### 1. Configure API Key
 
-复制环境变量示例文件：
+Copy the environment variable example file:
 ```bash
 cp .env.example .env.local
 ```
 
-在 `.env.local` 中填写你的 API Key：
+Fill in your API Key in `.env.local`:
 ```env
-# Google Gemini API Key（必需）
+# Google Gemini API Key (Required)
 GOOGLE_GENERATIVE_AI_API_KEY=your_api_key_here
 ```
 
-**获取 API Key：**
+**Get API Key:**
 - Google Gemini: https://ai.google.dev/
 
-### 2. 启动开发服务器
+### 2. Start Development Server
 
 ```bash
 bun dev
 ```
 
-### 3. 测试 AI Chat 功能
+### 3. Test AI Chat Feature
 
-**方法一：使用 curl 测试**
+**Method 1: Test with curl**
 ```bash
 curl -X POST http://localhost:3000/api/ai/chat \
   -H "Content-Type: application/json" \
@@ -49,54 +49,54 @@ curl -X POST http://localhost:3000/api/ai/chat \
   }'
 ```
 
-**方法二：查看可用的提供商**
+**Method 2: View available providers**
 ```bash
 curl http://localhost:3000/api/ai/chat
 ```
 
 ---
 
-## API 文档
+## API Documentation
 
 ### POST `/api/ai/chat`
 
-与 AI 模型进行对话。
+Converse with AI models.
 
-**请求体：**
+**Request Body:**
 ```typescript
 {
-  prompt: string;        // 必需：用户输入的提示词
-  provider?: string;     // 可选：AI 提供商（默认：'gemini'）
-  model?: string;        // 可选：模型名称（不提供则使用默认）
+  prompt: string;        // Required: User input prompt
+  provider?: string;     // Optional: AI provider (default: 'gemini')
+  model?: string;        // Optional: Model name (uses default if not provided)
 }
 ```
 
-**响应：**
+**Response:**
 ```typescript
 {
   success: true,
   data: {
-    text: string;           // AI 生成的文本
-    provider: string;       // 使用的提供商
-    model: string;          // 使用的模型
-    usage: {                // Token 使用统计
+    text: string;           // AI-generated text
+    provider: string;       // Provider used
+    model: string;          // Model used
+    usage: {                // Token usage statistics
       promptTokens: number;
       completionTokens: number;
       totalTokens: number;
     },
-    duration: number;       // 响应时间（毫秒）
+    duration: number;       // Response time (milliseconds)
   }
 }
 ```
 
-**示例：**
+**Examples:**
 ```bash
-# 使用默认模型（Gemini 2.0 Flash）
+# Use default model (Gemini 2.0 Flash)
 curl -X POST http://localhost:3000/api/ai/chat \
   -H "Content-Type: application/json" \
   -d '{"prompt": "Hello, AI!"}'
 
-# 指定模型
+# Specify model
 curl -X POST http://localhost:3000/api/ai/chat \
   -H "Content-Type: application/json" \
   -d '{
@@ -108,92 +108,92 @@ curl -X POST http://localhost:3000/api/ai/chat \
 
 ### GET `/api/ai/chat`
 
-获取可用的 AI 提供商列表。
+Get list of available AI providers.
 
-**响应：**
+**Response:**
 ```typescript
 {
   success: true,
-  availableProviders: string[];    // 已配置 API Key 的提供商
-  supportedProviders: string[];    // 所有支持的提供商
+  availableProviders: string[];    // Providers with configured API Keys
+  supportedProviders: string[];    // All supported providers
 }
 ```
 
 ---
 
-## 支持的模型
+## Supported Models
 
 ### Google Gemini
-- `gemini-2.0-flash-exp`（默认）
+- `gemini-2.0-flash-exp` (default)
 - `gemini-1.5-pro-latest`
 - `gemini-1.5-flash`
 
-### OpenAI（即将支持）
-- `gpt-4o-mini`（默认）
+### OpenAI (Coming Soon)
+- `gpt-4o-mini` (default)
 - `gpt-4o`
 - `gpt-4-turbo`
 
-### Grok（即将支持）
-- `grok-beta`（默认）
+### Grok (Coming Soon)
+- `grok-beta` (default)
 
 ---
 
-## 项目结构
+## Project Structure
 
 ```
 packages/
-└── ai/                      # AI SDK 封装模块（@repo/ai）
+└── ai/                      # AI SDK wrapper module (@repo/ai)
     ├── src/
-    │   ├── index.ts        # 主入口，导出所有 API
-    │   └── providers.ts    # AI 提供商配置
+    │   ├── index.ts        # Main entry, exports all APIs
+    │   └── providers.ts    # AI provider configuration
     └── package.json
 
 apps/web/
-├── .env.local              # 环境变量配置（不会提交到 git）
-├── .env.example            # 环境变量示例
+├── .env.local              # Environment variable configuration (not committed to git)
+├── .env.example            # Environment variable example
 └── app/
     └── api/
         └── ai/
             └── chat/
-                └── route.ts # AI Chat API 路由
+                └── route.ts # AI Chat API route
 ```
 
 ---
 
-## 安全注意事项
+## Security Notes
 
-- ✅ `.env.local` 已在 `.gitignore` 中，不会被提交
-- ✅ API Key 仅在服务器端使用，不会暴露给客户端
-- ✅ 所有 AI 调用都在 API 路由中进行，确保安全
-
----
-
-## 故障排除
-
-### 错误：API_KEY 未设置
-
-**原因：** 未在 `.env.local` 中配置 API Key
-
-**解决：**
-1. 确保已创建 `.env.local` 文件
-2. 填写正确的 API Key
-3. 重启开发服务器
-
-### 错误：Provider 尚未实现
-
-**原因：** 使用了尚未实现的提供商（如 openai、grok）
-
-**解决：**
-- 当前仅支持 `gemini`
-- 其他提供商将在后续版本中支持
+- ✅ `.env.local` is in `.gitignore` and won't be committed
+- ✅ API Keys are only used on the server side and won't be exposed to clients
+- ✅ All AI calls are made in API routes to ensure security
 
 ---
 
-## 未来扩展
+## Troubleshooting
 
-- [ ] 支持流式响应（Server-Sent Events）
-- [ ] 支持对话历史记录
-- [ ] 支持多轮对话上下文
-- [ ] 集成更多 AI 提供商（OpenAI、Grok、Claude 等）
-- [ ] 支持工具调用（Tool Calling）
-- [ ] 支持多模态输入（图片、音频等）
+### Error: API_KEY not set
+
+**Cause:** API Key not configured in `.env.local`
+
+**Solution:**
+1. Ensure `.env.local` file is created
+2. Fill in the correct API Key
+3. Restart the development server
+
+### Error: Provider not yet implemented
+
+**Cause:** Using a provider that hasn't been implemented yet (such as openai, grok)
+
+**Solution:**
+- Currently only supports `gemini`
+- Other providers will be supported in future versions
+
+---
+
+## Future Enhancements
+
+- [ ] Support streaming responses (Server-Sent Events)
+- [ ] Support conversation history
+- [ ] Support multi-turn conversation context
+- [ ] Integrate more AI providers (OpenAI, Grok, Claude, etc.)
+- [ ] Support tool calling
+- [ ] Support multimodal input (images, audio, etc.)

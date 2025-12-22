@@ -4,7 +4,7 @@ import { generateText, getAIModel, getAvailableProviders, type AIProvider } from
 /**
  * AI Chat API
  *
- * 支持与 AI 模型进行对话
+ * Supports conversation with AI models
  * POST /api/ai/chat
  */
 export async function POST(request: Request) {
@@ -20,9 +20,9 @@ export async function POST(request: Request) {
       model?: string
     } = body
 
-    // 验证 prompt
+    // Validate prompt
     if (!prompt || typeof prompt !== 'string') {
-      return NextResponse.json({ error: 'prompt 参数是必需的，且必须是字符串' }, { status: 400 })
+      return NextResponse.json({ error: 'prompt 参数是必需的,且必须是字符串' }, { status: 400 })
     }
 
     console.log(`\n🤖 AI Chat 请求:`)
@@ -30,10 +30,10 @@ export async function POST(request: Request) {
     console.log(`   Model: ${model || '默认'}`)
     console.log(`   Prompt: ${prompt.substring(0, 100)}${prompt.length > 100 ? '...' : ''}`)
 
-    // 获取 AI 模型
+    // Get AI model
     const aiModel = getAIModel(provider, model)
 
-    // 生成响应
+    // Generate response
     const startTime = Date.now()
     const { text, usage } = await generateText({
       model: aiModel,
@@ -41,7 +41,7 @@ export async function POST(request: Request) {
     })
     const duration = Date.now() - startTime
 
-    console.log(`\n✅ AI 响应生成ds成功 (${duration}ms)`)
+    console.log(`\n✅ AI 响应生成成功 (${duration}ms)`)
     console.log(`   Token 使用: ${usage?.totalTokens || 'N/A'}`)
     console.log(`   响应长度: ${text.length} 字符`)
 
@@ -62,7 +62,7 @@ export async function POST(request: Request) {
   } catch (error) {
     console.error('\n❌ AI Chat 错误:', error)
 
-    // 处理 API Key 未配置的错误
+    // Handle API Key not configured error
     if (error instanceof Error && error.message.includes('API_KEY 未设置')) {
       return NextResponse.json(
         {
@@ -85,7 +85,7 @@ export async function POST(request: Request) {
 }
 
 /**
- * 获取可用的 AI 提供商列表
+ * Get list of available AI providers
  * GET /api/ai/chat
  */
 export async function GET() {
