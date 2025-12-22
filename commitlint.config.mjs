@@ -1,58 +1,59 @@
 /**
- * Commitlint 配置
+ * Commitlint Configuration
  *
- * 提交信息规范：type(scope): subject
- * 示例：feat(ai): add new feature
+ * Commit message format: type(scope): subject
+ *
+ * Example: feat(ai): add new feature
  */
 
 export default {
   extends: ['@commitlint/config-conventional'],
   rules: {
-    // type 必须是以下之一
+    // Type must be one of the following
     'type-enum': [
       2,
       'always',
       [
-        'feat',      // 新功能
-        'fix',       // 修复 bug
-        'refactor',  // 重构
-        'docs',      // 文档变更
-        'style',     // 代码格式（不影响功能）
-        'perf',      // 性能优化
-        'test',      // 测试相关
-        'chore',     // 构建过程或辅助工具的变动
-        'revert',    // 回退
-        'build',     // 构建系统或外部依赖
-        'ci',        // CI 配置文件和脚本的变动
+        'feat',      // New feature
+        'fix',       // Bug fix
+        'refactor',  // Refactoring
+        'docs',      // Documentation changes
+        'style',     // Code formatting (no functional changes)
+        'perf',      // Performance optimization
+        'test',      // Testing related
+        'chore',     // Build process or auxiliary tool changes
+        'revert',    // Revert commit
+        'build',     // Build system or external dependencies
+        'ci',        // CI configuration files and scripts
       ],
     ],
-    // scope 必须是以下之一
+    // Scope must be one of the following
     'scope-enum': [
       2,
       'always',
       [
-        'ai',                 // AI SDK 包
-        'api',                // API 包
-        'web',                // Web 应用
-        'docs',               // 文档应用
-        'ui',                 // UI 组件包
-        'eslint-config',      // ESLint 配置
-        'typescript-config',  // TypeScript 配置
-        'deps',               // 依赖更新
-        'root',               // 根目录配置
+        'ai',                 // AI SDK package
+        'api',                // API package
+        'web',                // Web application
+        'docs',               // Docs application
+        'ui',                 // UI component package
+        'eslint-config',      // ESLint configuration
+        'typescript-config',  // TypeScript configuration
+        'deps',               // Dependencies update
+        'root',               // Root directory configuration
       ],
     ],
-    // scope 必须存在
+    // Scope must exist
     'scope-empty': [2, 'never'],
-    // subject 不能为空
+    // Subject must not be empty
     'subject-empty': [2, 'never'],
-    // subject 不能以句号结尾
+    // Subject must not end with a period
     'subject-full-stop': [2, 'never', '.'],
-    // type 必须小写
+    // Type must be lowercase
     'type-case': [2, 'always', 'lower-case'],
-    // scope 必须小写
+    // Scope must be lowercase
     'scope-case': [2, 'always', 'lower-case'],
-    // header 最大长度 100
+    // Header max length 100
     'header-max-length': [2, 'always', 100],
   },
 };
