@@ -1,5 +1,5 @@
-import { NextResponse } from 'next/server';
-import { generateText, getAIModel, getAvailableProviders, type AIProvider } from '@repo/ai';
+import { NextResponse } from 'next/server'
+import { generateText, getAIModel, getAvailableProviders, type AIProvider } from '@repo/ai'
 
 /**
  * AI Chat API
@@ -9,44 +9,41 @@ import { generateText, getAIModel, getAvailableProviders, type AIProvider } from
  */
 export async function POST(request: Request) {
   try {
-    const body = await request.json();
+    const body = await request.json()
     const {
       prompt,
       provider = 'gemini',
       model,
     }: {
-      prompt: string;
-      provider?: AIProvider;
-      model?: string;
-    } = body;
+      prompt: string
+      provider?: AIProvider
+      model?: string
+    } = body
 
     // 验证 prompt
     if (!prompt || typeof prompt !== 'string') {
-      return NextResponse.json(
-        { error: 'prompt 参数是必需的，且必须是字符串' },
-        { status: 400 }
-      );
+      return NextResponse.json({ error: 'prompt 参数是必需的，且必须是字符串' }, { status: 400 })
     }
 
-    console.log(`\n🤖 AI Chat 请求:`);
-    console.log(`   Provider: ${provider}`);
-    console.log(`   Model: ${model || '默认'}`);
-    console.log(`   Prompt: ${prompt.substring(0, 100)}${prompt.length > 100 ? '...' : ''}`);
+    console.log(`\n🤖 AI Chat 请求:`)
+    console.log(`   Provider: ${provider}`)
+    console.log(`   Model: ${model || '默认'}`)
+    console.log(`   Prompt: ${prompt.substring(0, 100)}${prompt.length > 100 ? '...' : ''}`)
 
     // 获取 AI 模型
-    const aiModel = getAIModel(provider, model);
+    const aiModel = getAIModel(provider, model)
 
     // 生成响应
-    const startTime = Date.now();
+    const startTime = Date.now()
     const { text, usage } = await generateText({
       model: aiModel,
       prompt,
-    });
-    const duration = Date.now() - startTime;
+    })
+    const duration = Date.now() - startTime
 
-    console.log(`\n✅ AI 响应生成成功 (${duration}ms)`);
-    console.log(`   Token 使用: ${usage?.totalTokens || 'N/A'}`);
-    console.log(`   响应长度: ${text.length} 字符`);
+    console.log(`\n✅ AI 响应生成ds成功 (${duration}ms)`)
+    console.log(`   Token 使用: ${usage?.totalTokens || 'N/A'}`)
+    console.log(`   响应长度: ${text.length} 字符`)
 
     return NextResponse.json({
       success: true,
@@ -61,9 +58,9 @@ export async function POST(request: Request) {
         },
         duration,
       },
-    });
+    })
   } catch (error) {
-    console.error('\n❌ AI Chat 错误:', error);
+    console.error('\n❌ AI Chat 错误:', error)
 
     // 处理 API Key 未配置的错误
     if (error instanceof Error && error.message.includes('API_KEY 未设置')) {
@@ -74,7 +71,7 @@ export async function POST(request: Request) {
           hint: '请在 .env.local 文件中配置相应的 API Key',
         },
         { status: 401 }
-      );
+      )
     }
 
     return NextResponse.json(
@@ -83,7 +80,7 @@ export async function POST(request: Request) {
         error: error instanceof Error ? error.message : 'AI Chat 请求失败',
       },
       { status: 500 }
-    );
+    )
   }
 }
 
@@ -96,5 +93,5 @@ export async function GET() {
     success: true,
     availableProviders: getAvailableProviders(),
     supportedProviders: ['gemini', 'openai', 'grok'],
-  });
+  })
 }

@@ -12,7 +12,7 @@
     "prepare": "simple-git-hooks"
   },
   "simple-git-hooks": {
-    "commit-msg": "bunx commitlint --edit $1"
+    "commit-msg": "npx commitlint --edit $1"
   },
   "devDependencies": {
     "@commitlint/cli": "^20.2.0",
