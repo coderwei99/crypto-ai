@@ -1,24 +1,24 @@
 /**
- * Crypto Price Fetcher 使用示例
+ * Crypto Price Fetcher Usage Examples
  *
- * 演示如何使用 ExchangePriceFetcher 类查询加密货币价格
+ * Demonstrates how to use the ExchangePriceFetcher class to query cryptocurrency prices
  */
 
 import { ExchangePriceFetcher } from './crypto-price-fetcher';
 
 /**
- * 主函数：演示基础用法
+ * Main function: Demonstrates basic usage
  */
 async function basicExample() {
-  console.log('\n=== 基础示例：查询 OKX 的 BTC 价格 ===\n');
+  console.log('\n=== Basic Example: Query BTC price on OKX ===\n');
 
-  // 创建 OKX 交易所实例
+  // Create OKX exchange instance
   const fetcher = new ExchangePriceFetcher({ exchangeName: 'okx' });
 
-  // 初始化（加载市场数据）
+  // Initialize (load market data)
   await fetcher.initialize();
 
-  // 查询 BTC/USDT 现货价格
+  // Query BTC/USDT spot price
   const btcPrice = await fetcher.getPrice('BTC/USDT');
 
   if ('error' in btcPrice) {
@@ -34,10 +34,10 @@ async function basicExample() {
 }
 
 /**
- * 多币种查询示例
+ * Multi-cryptocurrency query example
  */
 async function multiCryptoExample() {
-  console.log('\n=== 多币种查询示例 ===\n');
+  console.log('\n=== Multi-Cryptocurrency Query Example ===\n');
 
   const fetcher = new ExchangePriceFetcher({ exchangeName: 'okx' });
   await fetcher.initialize();
@@ -56,32 +56,32 @@ async function multiCryptoExample() {
 }
 
 /**
- * 交易所切换示例
+ * Exchange switching example
  */
 async function exchangeSwitchExample() {
-  console.log('\n=== 交易所切换示例：对比 OKX 和 Binance 价格 ===\n');
+  console.log('\n=== Exchange Switching Example: Compare OKX and Binance Prices ===\n');
 
   const fetcher = new ExchangePriceFetcher({ exchangeName: 'okx' });
   await fetcher.initialize();
 
   const symbol = 'BTC/USDT';
 
-  // 查询 OKX 价格
+  // Query OKX price
   const okxPrice = await fetcher.getPrice(symbol);
   if (!('error' in okxPrice)) {
     console.log(`📈 OKX     ${symbol}: $${okxPrice.last.toLocaleString()}`);
   }
 
-  // 切换到 Binance
+  // Switch to Binance
   await fetcher.switchExchange('binance');
 
-  // 查询 Binance 价格
+  // Query Binance price
   const binancePrice = await fetcher.getPrice(symbol);
   if (!('error' in binancePrice)) {
     console.log(`📈 Binance ${symbol}: $${binancePrice.last.toLocaleString()}`);
   }
 
-  // 计算价差
+  // Calculate price difference
   if (!('error' in okxPrice) && !('error' in binancePrice)) {
     const difference = Math.abs(okxPrice.last - binancePrice.last);
     const percentDiff = ((difference / okxPrice.last) * 100).toFixed(4);
@@ -90,15 +90,15 @@ async function exchangeSwitchExample() {
 }
 
 /**
- * 合约市场查询示例
+ * Futures market query example
  */
 async function futuresExample() {
-  console.log('\n=== 合约市场查询示例 ===\n');
+  console.log('\n=== Futures Market Query Example ===\n');
 
   const fetcher = new ExchangePriceFetcher({ exchangeName: 'okx' });
   await fetcher.initialize();
 
-  // 查询 BTC 永续合约
+  // Query BTC perpetual futures
   const btcFutures = await fetcher.getPrice('BTC/USDT:USDT', true);
 
   if ('error' in btcFutures) {
@@ -109,16 +109,16 @@ async function futuresExample() {
 }
 
 /**
- * K 线数据获取示例
+ * Candlestick data retrieval example
  */
 async function ohlcvExample() {
-  console.log('\n=== K 线数据获取示例 ===\n');
+  console.log('\n=== Candlestick Data Retrieval Example ===\n');
 
   const fetcher = new ExchangePriceFetcher({ exchangeName: 'okx' });
   await fetcher.initialize();
 
   try {
-    // 获取最近 10 个 1 小时 K 线
+    // Get the last 10 1-hour candlesticks
     const ohlcv = await fetcher.getOHLCV('BTC/USDT', '1h', 10);
 
     console.log(`📈 BTC/USDT 最近 10 个 1 小时 K 线:\n`);
@@ -143,15 +143,15 @@ async function ohlcvExample() {
 }
 
 /**
- * 错误处理示例
+ * Error handling example
  */
 async function errorHandlingExample() {
-  console.log('\n=== 错误处理示例 ===\n');
+  console.log('\n=== Error Handling Example ===\n');
 
   const fetcher = new ExchangePriceFetcher({ exchangeName: 'okx' });
   await fetcher.initialize();
 
-  // 尝试查询不存在的交易对
+  // Try to query a non-existent trading pair
   const invalidPrice = await fetcher.getPrice('INVALID/SYMBOL');
 
   if ('error' in invalidPrice) {
@@ -160,10 +160,10 @@ async function errorHandlingExample() {
 }
 
 /**
- * 工具函数：获取支持的交易对列表
+ * Utility function: Get supported trading pairs list
  */
 async function listSupportedSymbols() {
-  console.log('\n=== 支持的交易对列表（前 20 个）===\n');
+  console.log('\n=== Supported Trading Pairs List (First 20) ===\n');
 
   const fetcher = new ExchangePriceFetcher({ exchangeName: 'okx' });
   await fetcher.initialize();
@@ -177,14 +177,14 @@ async function listSupportedSymbols() {
 }
 
 /**
- * 主程序入口
+ * Main program entry point
  */
 async function main() {
   try {
     console.log('🚀 Crypto Price Fetcher - 使用示例演示\n');
     console.log('=' .repeat(60));
 
-    // 运行所有示例
+    // Run all examples
     await basicExample();
     await multiCryptoExample();
     await exchangeSwitchExample();
@@ -202,10 +202,10 @@ async function main() {
   }
 }
 
-// 导出类和示例函数供外部使用
+// Export class and example functions for external use
 export { ExchangePriceFetcher, basicExample };
 
-// 如果直接运行此文件，执行示例
+// If this file is run directly, execute examples
 if (import.meta.url === `file://${process.argv[1]}`) {
   main().catch(console.error);
 }
