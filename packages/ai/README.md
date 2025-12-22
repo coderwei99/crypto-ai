@@ -1,26 +1,26 @@
 # @repo/ai
 
-AI SDK 封装模块，提供统一的多提供商 AI 接口。
+AI SDK wrapper module that provides unified multi-provider AI interface.
 
-## 功能
+## Features
 
-- ✅ 支持 Google Gemini
-- ⏳ 计划支持 OpenAI
-- ⏳ 计划支持 Grok (xAI)
+- ✅ Google Gemini support
+- ⏳ OpenAI support (planned)
+- ⏳ Grok (xAI) support (planned)
 
-## 使用
+## Usage
 
 ```typescript
 import { getAIModel, generateText } from '@repo/ai';
 
-// 使用默认模型
+// Use default model
 const model = getAIModel('gemini');
 
-// 使用特定模型（Gemini 2.5）
+// Use specific model (Gemini 2.5)
 const flashModel = getAIModel('gemini', 'gemini-2.5-flash');
 const proModel = getAIModel('gemini', 'gemini-2.5-pro');
 
-// 生成文本
+// Generate text
 const { text } = await generateText({
   model,
   prompt: 'Hello, AI!',
@@ -29,52 +29,52 @@ const { text } = await generateText({
 console.log(text);
 ```
 
-## 支持的 Gemini 模型
+## Supported Gemini Models
 
-**推荐模型：**
-- `gemini-2.5-flash` - 最新的 Flash 模型，速度快，质量高
-- `gemini-2.5-pro` - 最新的 Pro 模型，最强性能
-- `gemini-2.0-flash-exp` - 实验版本（默认）
+**Recommended Models:**
+- `gemini-2.5-flash` - Latest Flash model, fast and high quality
+- `gemini-2.5-pro` - Latest Pro model, best performance
+- `gemini-2.0-flash-exp` - Experimental version (default)
 
-**其他可用模型：**
-- `gemini-1.5-pro-latest` - 1.5 代 Pro 模型
-- `gemini-1.5-flash` - 1.5 代 Flash 模型
-- `gemini-2.5-flash-image-preview` - 支持图像生成的模型
+**Other Available Models:**
+- `gemini-1.5-pro-latest` - 1.5 generation Pro model
+- `gemini-1.5-flash` - 1.5 generation Flash model
+- `gemini-2.5-flash-image-preview` - Model with image generation support
 
-可以通过 `model` 参数指定任何 Google Generative AI 支持的模型名称。
+You can specify any Google Generative AI supported model name via the `model` parameter.
 
 ## API
 
 ### `getAIModel(provider, modelName?)`
 
-获取指定提供商的 AI 模型实例。
+Get AI model instance for specified provider.
 
-**参数：**
-- `provider`: AI 提供商名称（'gemini' | 'openai' | 'grok'）
-- `modelName`: 可选的模型名称，不提供则使用默认模型
+**Parameters:**
+- `provider`: AI provider name ('gemini' | 'openai' | 'grok')
+- `modelName`: Optional model name, uses default model if not provided
 
-**返回：**
-AI 模型实例
+**Returns:**
+AI model instance
 
 ### `getAvailableProviders()`
 
-获取所有已配置 API Key 的提供商列表。
+Get list of all providers with configured API Keys.
 
 ### `hasAPIKey(provider)`
 
-检查指定提供商的 API Key 是否已配置。
+Check if API Key is configured for specified provider.
 
-## 环境变量
+## Environment Variables
 
-需要在应用的 `.env.local` 中配置以下环境变量：
+Configure the following environment variables in your application's `.env.local`:
 
 ```env
 # Google Gemini
 GOOGLE_GENERATIVE_AI_API_KEY=your_api_key
 
-# OpenAI (未来)
+# OpenAI (future)
 OPENAI_API_KEY=your_api_key
 
-# Grok (未来)
+# Grok (future)
 XAI_API_KEY=your_api_key
 ```

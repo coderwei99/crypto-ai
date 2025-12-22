@@ -1,20 +1,20 @@
 /**
- * AI Provider 配置模块
+ * AI Provider Configuration Module
  *
- * 统一管理多个 AI 提供商的配置和初始化
- * 当前支持：Google Gemini
- * 未来支持：OpenAI、Grok (xAI)
+ * Unified management of multiple AI provider configurations and initialization
+ * Currently supported: Google Gemini
+ * Future support: OpenAI, Grok (xAI)
  */
 
 import { google } from '@ai-sdk/google';
 
 /**
- * 支持的 AI 提供商类型
+ * Supported AI provider types
  */
 export type AIProvider = 'gemini' | 'openai' | 'grok';
 
 /**
- * AI 模型配置接口
+ * AI model configuration interface
  */
 export interface AIModelConfig {
   provider: AIProvider;
@@ -23,7 +23,7 @@ export interface AIModelConfig {
 }
 
 /**
- * 默认模型配置
+ * Default model configuration
  */
 export const DEFAULT_MODELS: Record<AIProvider, string> = {
   gemini: 'gemini-2.0-flash-exp',
@@ -32,11 +32,11 @@ export const DEFAULT_MODELS: Record<AIProvider, string> = {
 };
 
 /**
- * 获取 AI 模型实例
+ * Get AI model instance
  *
- * @param provider - AI 提供商名称
- * @param modelName - 可选的模型名称，不提供则使用默认模型
- * @returns AI 模型实例
+ * @param provider - AI provider name
+ * @param modelName - Optional model name, uses default model if not provided
+ * @returns AI model instance
  *
  * @example
  * ```typescript
@@ -59,12 +59,12 @@ export function getAIModel(provider: AIProvider, modelName?: string) {
     }
 
     case 'openai': {
-      // 未来实现
+      // Future implementation
       throw new Error('OpenAI provider 尚未实现，敬请期待');
     }
 
     case 'grok': {
-      // 未来实现
+      // Future implementation
       throw new Error('Grok provider 尚未实现，敬请期待');
     }
 
@@ -75,10 +75,10 @@ export function getAIModel(provider: AIProvider, modelName?: string) {
 }
 
 /**
- * 验证 API Key 是否已配置
+ * Verify if API Key is configured
  *
- * @param provider - AI 提供商名称
- * @returns 是否已配置 API Key
+ * @param provider - AI provider name
+ * @returns Whether API Key is configured
  */
 export function hasAPIKey(provider: AIProvider): boolean {
   switch (provider) {
@@ -94,9 +94,9 @@ export function hasAPIKey(provider: AIProvider): boolean {
 }
 
 /**
- * 获取所有可用的 AI 提供商
+ * Get all available AI providers
  *
- * @returns 已配置 API Key 的提供商列表
+ * @returns List of providers with configured API Keys
  */
 export function getAvailableProviders(): AIProvider[] {
   const providers: AIProvider[] = ['gemini', 'openai', 'grok'];

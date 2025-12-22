@@ -1,7 +1,7 @@
 /**
- * @repo/ai - AI SDK 封装模块
+ * @repo/ai - AI SDK Wrapper Module
  *
- * 提供统一的 AI 提供商接口，支持多个 AI 服务
+ * Provides unified AI provider interface, supporting multiple AI services
  */
 
 export {
@@ -13,5 +13,5 @@ export {
   type AIModelConfig,
 } from './providers'
 
-// Re-export AI SDK 核心功能
+// Re-export AI SDK core functionality
 export { generateText, streamText, type GenerateTextResult } from 'ai'
