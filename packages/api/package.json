@@ -5,7 +5,9 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
-    "./fetcher": "./src/crypto-price-fetcher.ts"
+    "./fetcher": "./src/crypto-price-fetcher.ts",
+    "./ai-price-prediction": "./src/ai-price-prediction.ts",
+    "./technical-indicators": "./src/technical-indicators.ts"
   },
   "scripts": {
     "start": "bun run src/index.ts",
