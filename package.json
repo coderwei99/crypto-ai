@@ -8,10 +8,17 @@
     "format": "prettier --write \"**/*.{ts,tsx,md}\"",
     "check-types": "turbo run check-types",
     "api:demo": "bun run packages/api/src/index.ts",
-    "api:start": "cd packages/api && bun start"
+    "api:start": "cd packages/api && bun start",
+    "prepare": "simple-git-hooks"
+  },
+  "simple-git-hooks": {
+    "commit-msg": "bunx commitlint --edit $1"
   },
   "devDependencies": {
+    "@commitlint/cli": "^20.2.0",
+    "@commitlint/config-conventional": "^20.2.0",
     "prettier": "^3.7.4",
+    "simple-git-hooks": "^2.13.1",
     "turbo": "^2.6.3",
     "typescript": "5.9.2"
   },
