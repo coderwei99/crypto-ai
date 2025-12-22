@@ -96,6 +96,7 @@ bun format
 ### 🔥 Crypto Price API (@repo/api)
 
 **Features:**
+
 - ✅ Supports OKX, Binance exchanges
 - ✅ Real-time price queries (Spot & Futures)
 - ✅ K-line data retrieval (OHLCV)
@@ -105,13 +106,14 @@ bun format
 - ✅ TypeScript type safety
 
 **Quick Example:**
-```typescript
-import { ExchangePriceFetcher } from '@repo/api';
 
-const fetcher = new ExchangePriceFetcher({ exchangeName: 'okx' });
+```typescript
+import { ExchangePriceFetcher } from "@repo/api";
+
+const fetcher = new ExchangePriceFetcher({ exchangeName: "okx" });
 await fetcher.initialize();
 
-const btcPrice = await fetcher.getPrice('BTC/USDT');
+const btcPrice = await fetcher.getPrice("BTC/USDT");
 console.log(`BTC Price: $${btcPrice.last}`);
 ```
 
@@ -120,15 +122,18 @@ See full documentation: [packages/api/README.md](./packages/api/README.md)
 ## 🛠️ Technology Stack
 
 ### Core Frameworks
+
 - **React 19.2.0** - Latest React framework
 - **Next.js 16.0.10** - Full-stack React framework (App Router)
 - **TypeScript 5.9.2** - Type safety
 - **Turborepo 2.6.3** - Monorepo build tool
 
 ### API & Data
+
 - **CCXT 4.5.28** - Unified cryptocurrency exchange API
 
 ### Development Tools
+
 - **Bun 1.2.19** - High-performance JavaScript runtime
 - **ESLint 9.39.1** - Code linting
 - **Prettier 3.7.4** - Code formatting
@@ -156,6 +161,7 @@ crypto-ai/
 ### Code Standards
 
 The project follows strict code standards:
+
 - **SOLID Principles** - Object-oriented design principles
 - **KISS Principle** - Keep it simple
 - **DRY Principle** - Don't repeat yourself
@@ -164,6 +170,7 @@ The project follows strict code standards:
 ### Type Checking
 
 All code is 100% TypeScript with strict mode enabled:
+
 ```json
 {
   "strict": true,
@@ -174,6 +181,7 @@ All code is 100% TypeScript with strict mode enabled:
 ### Commit Convention
 
 It is recommended to use Conventional Commits specification:
+
 ```
 feat: add new feature
 fix: fix bug
@@ -211,24 +219,28 @@ Run `bun api:demo` to see complete feature demonstration:
 ## 🔮 Roadmap
 
 ### Phase 1: Data Layer ✅
+
 - [x] CCXT API integration
 - [x] Real-time price queries
 - [x] K-line data retrieval
 - [x] Multi-exchange support
 
 ### Phase 2: AI Analysis 🚧
+
 - [ ] Price prediction model
 - [ ] Trend analysis
 - [ ] Anomaly detection
 - [ ] Intelligent recommendations
 
 ### Phase 3: Web Interface 📋
+
 - [ ] Real-time price display
 - [ ] Chart visualization
 - [ ] Trading signal dashboard
 - [ ] User settings
 
 ### Phase 4: Advanced Features 📋
+
 - [ ] WebSocket real-time push
 - [ ] Price alerts
 - [ ] Arbitrage opportunity detection
@@ -253,7 +265,19 @@ Issues and Pull Requests are welcome!
 4. Push branch: `git push origin feature/amazing-feature`
 5. Submit Pull Request
 
-## 📄 License
+## 📄 开源协议
+
+本项目采用 [MIT License](LICENSE) 开源协议。
+
+## 🤝 贡献
+
+欢迎所有形式的贡献！请查看 [贡献指南](./CONTRIBUTING.md) 了解如何参与项目开发。
+
+## 📞 社区
+
+- 🌟 [Star 本项目](https://github.com/your-org/crypto-ai) - 支持项目发展
+- 🐛 [报告问题](https://github.com/your-org/crypto-ai/issues) - 帮助改进项目
+- 💬 [参与讨论](https://github.com/your-org/crypto-ai/discussions) - 分享想法和建议
 
 Private - Crypto AI Project
 
