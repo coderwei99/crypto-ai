@@ -105,6 +105,40 @@ git commit -m "emergency fix" --no-verify
 
 ---
 
+## 故障排查
+
+### 问题：Git hooks 提示 "command not found"
+
+**错误信息：**
+```
+.git/hooks/commit-msg: line 12: bunx: command not found
+```
+
+**解决方案：**
+
+已修复为使用 `npx` 替代 `bunx`，提供更好的兼容性。如果遇到问题，请：
+
+1. **重新安装 hooks：**
+   ```bash
+   bun run prepare
+   # 或
+   npx simple-git-hooks
+   ```
+
+2. **验证 hook 配置：**
+   ```bash
+   cat .git/hooks/commit-msg
+   # 应该看到：npx commitlint --edit $1
+   ```
+
+3. **确保 Node.js 已安装：**
+   ```bash
+   node --version
+   npx --version
+   ```
+
+---
+
 ## 查看允许的 type 和 scope
 
 ### Type 类型
