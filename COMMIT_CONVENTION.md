@@ -1,42 +1,42 @@
-# Commit Message 规范
+# Commit Message Convention
 
-本项目使用 commitlint 进行 commit message 校验。
+This project uses commitlint for commit message validation.
 
-## 格式
+## Format
 
 ```
 type(scope): subject
 ```
 
-## Type 类型
+## Type Categories
 
-- **feat**: 新功能
-- **fix**: 修复 bug
-- **refactor**: 重构
-- **docs**: 文档变更
-- **style**: 代码格式（不影响功能）
-- **perf**: 性能优化
-- **test**: 测试相关
-- **chore**: 构建过程或辅助工具的变动
-- **revert**: 回退
-- **build**: 构建系统或外部依赖
-- **ci**: CI 配置文件和脚本的变动
+- **feat**: New feature
+- **fix**: Bug fix
+- **refactor**: Code refactoring
+- **docs**: Documentation changes
+- **style**: Code formatting (does not affect functionality)
+- **perf**: Performance optimization
+- **test**: Test related
+- **chore**: Build process or auxiliary tool changes
+- **revert**: Revert changes
+- **build**: Build system or external dependencies
+- **ci**: CI configuration files and script changes
 
-## Scope 范围
+## Scope
 
-- **ai**: AI SDK 包
-- **api**: API 包
-- **web**: Web 应用
-- **docs**: 文档应用
-- **ui**: UI 组件包
-- **eslint-config**: ESLint 配置
-- **typescript-config**: TypeScript 配置
-- **deps**: 依赖更新
-- **root**: 根目录配置
+- **ai**: AI SDK package
+- **api**: API package
+- **web**: Web application
+- **docs**: Documentation application
+- **ui**: UI component package
+- **eslint-config**: ESLint configuration
+- **typescript-config**: TypeScript configuration
+- **deps**: Dependency updates
+- **root**: Root directory configuration
 
-## 示例
+## Examples
 
-✅ 正确的提交信息：
+✅ Correct commit messages:
 ```
 feat(ai): add OpenAI provider support
 fix(web): resolve dark mode toggle issue
@@ -44,11 +44,11 @@ refactor(api): simplify price fetcher logic
 docs(root): update README with setup instructions
 ```
 
-❌ 错误的提交信息：
+❌ Incorrect commit messages:
 ```
-add feature           # 缺少 type 和 scope
-feat: add feature     # 缺少 scope
-feat(unknown): test   # scope 不在允许列表中
-Feat(ai): test        # type 必须小写
+add feature           # Missing type and scope
+feat: add feature     # Missing scope
+feat(unknown): test   # Scope not in allowed list
+Feat(ai): test        # Type must be lowercase
 ```
 

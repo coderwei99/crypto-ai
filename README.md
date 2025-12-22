@@ -1,110 +1,110 @@
-# Crypto AI - 加密货币智能分析平台
+# Crypto AI - Cryptocurrency Intelligent Analysis Platform
 
-> 基于 Turborepo 的加密货币 AI 分析 Monorepo 项目
+> Cryptocurrency AI Analysis Monorepo Project based on Turborepo
 
-## 🎯 项目简介
+## 🎯 Project Overview
 
-Crypto AI 是一个现代化的加密货币数据分析和 AI 辅助平台，采用 Turborepo 管理的 Monorepo 架构，结合最新的 React 19、Next.js 16 和 TypeScript 技术栈。
+Crypto AI is a modern cryptocurrency data analysis and AI-assisted platform, using a Monorepo architecture managed by Turborepo, combined with the latest React 19, Next.js 16, and TypeScript technology stack.
 
-## 📦 项目结构
+## 📦 Project Structure
 
-### 应用程序 (Apps)
+### Applications (Apps)
 
-- **`web`** - 主 Web 应用 (Next.js 16 + React 19)
-  - 端口: 3000
-  - 加密货币数据展示和分析界面
+- **`web`** - Main Web Application (Next.js 16 + React 19)
+  - Port: 3000
+  - Cryptocurrency data display and analysis interface
 
-- **`docs`** - 文档站点 (Next.js 16)
-  - 端口: 3001
-  - 项目文档和 API 文档
+- **`docs`** - Documentation Site (Next.js 16)
+  - Port: 3001
+  - Project documentation and API documentation
 
-### 共享包 (Packages)
+### Shared Packages (Packages)
 
-- **`@repo/api`** - 🚀 **加密货币价格查询 API**
-  - 基于 CCXT 库
-  - 支持 OKX、Binance 等交易所
-  - 实时价格查询、K 线数据获取
-  - 完整的 TypeScript 类型定义
-  - [详细文档](./packages/api/README.md)
+- **`@repo/api`** - 🚀 **Cryptocurrency Price Query API**
+  - Based on CCXT library
+  - Supports exchanges like OKX, Binance
+  - Real-time price queries, K-line data retrieval
+  - Complete TypeScript type definitions
+  - [Detailed Documentation](./packages/api/README.md)
 
-- **`@repo/ui`** - React 组件库
-  - 共享 UI 组件
-  - Button、Card、Code 等基础组件
+- **`@repo/ui`** - React Component Library
+  - Shared UI components
+  - Basic components like Button, Card, Code
 
-- **`@repo/eslint-config`** - ESLint 配置
-  - 统一的代码规范
-  - 支持 Next.js、React、TypeScript
+- **`@repo/eslint-config`** - ESLint Configuration
+  - Unified code standards
+  - Supports Next.js, React, TypeScript
 
-- **`@repo/typescript-config`** - TypeScript 配置
-  - 共享的 tsconfig.json
-  - 针对不同场景的配置预设
+- **`@repo/typescript-config`** - TypeScript Configuration
+  - Shared tsconfig.json
+  - Configuration presets for different scenarios
 
-## 🚀 快速开始
+## 🚀 Quick Start
 
-### 安装依赖
+### Install Dependencies
 
 ```bash
 bun install
 ```
 
-### 开发模式
+### Development Mode
 
 ```bash
-# 启动所有应用
+# Start all applications
 bun dev
 
-# 启动指定应用
+# Start specific application
 bun dev --filter=web
 bun dev --filter=docs
 ```
 
-### 运行 API 示例
+### Run API Examples
 
 ```bash
-# 运行加密货币价格查询示例
+# Run cryptocurrency price query example
 bun api:demo
 
-# 或者
+# Or
 bun api:start
 ```
 
-### 构建
+### Build
 
 ```bash
-# 构建所有应用和包
+# Build all applications and packages
 bun build
 
-# 构建指定包
+# Build specific package
 bun build --filter=web
 ```
 
-### 代码质量检查
+### Code Quality Check
 
 ```bash
-# 类型检查
+# Type checking
 bun check-types
 
-# 代码检查
+# Code linting
 bun lint
 
-# 代码格式化
+# Code formatting
 bun format
 ```
 
-## 💡 核心功能
+## 💡 Core Features
 
 ### 🔥 Crypto Price API (@repo/api)
 
-**特性：**
-- ✅ 支持 OKX、Binance 交易所
-- ✅ 实时价格查询（现货 & 合约）
-- ✅ K 线数据获取 (OHLCV)
-- ✅ 多币种并发查询
-- ✅ 交易所切换和价格对比
-- ✅ 完整的错误处理
-- ✅ TypeScript 类型安全
+**Features:**
+- ✅ Supports OKX, Binance exchanges
+- ✅ Real-time price queries (Spot & Futures)
+- ✅ K-line data retrieval (OHLCV)
+- ✅ Multi-currency concurrent queries
+- ✅ Exchange switching and price comparison
+- ✅ Complete error handling
+- ✅ TypeScript type safety
 
-**快速示例：**
+**Quick Example:**
 ```typescript
 import { ExchangePriceFetcher } from '@repo/api';
 
@@ -112,58 +112,58 @@ const fetcher = new ExchangePriceFetcher({ exchangeName: 'okx' });
 await fetcher.initialize();
 
 const btcPrice = await fetcher.getPrice('BTC/USDT');
-console.log(`BTC 价格: $${btcPrice.last}`);
+console.log(`BTC Price: $${btcPrice.last}`);
 ```
 
-查看完整文档：[packages/api/README.md](./packages/api/README.md)
+See full documentation: [packages/api/README.md](./packages/api/README.md)
 
-## 🛠️ 技术栈
+## 🛠️ Technology Stack
 
-### 核心框架
-- **React 19.2.0** - 最新的 React 框架
-- **Next.js 16.0.10** - 全栈 React 框架（App Router）
-- **TypeScript 5.9.2** - 类型安全
-- **Turborepo 2.6.3** - Monorepo 构建工具
+### Core Frameworks
+- **React 19.2.0** - Latest React framework
+- **Next.js 16.0.10** - Full-stack React framework (App Router)
+- **TypeScript 5.9.2** - Type safety
+- **Turborepo 2.6.3** - Monorepo build tool
 
-### API & 数据
-- **CCXT 4.5.28** - 统一的加密货币交易所 API
+### API & Data
+- **CCXT 4.5.28** - Unified cryptocurrency exchange API
 
-### 开发工具
-- **Bun 1.2.19** - 高性能 JavaScript 运行时
-- **ESLint 9.39.1** - 代码检查
-- **Prettier 3.7.4** - 代码格式化
+### Development Tools
+- **Bun 1.2.19** - High-performance JavaScript runtime
+- **ESLint 9.39.1** - Code linting
+- **Prettier 3.7.4** - Code formatting
 
-## 📁 目录结构
+## 📁 Directory Structure
 
 ```
 crypto-ai/
 ├── apps/
-│   ├── web/              # 主 Web 应用
-│   └── docs/             # 文档站点
+│   ├── web/              # Main Web application
+│   └── docs/             # Documentation site
 ├── packages/
-│   ├── api/              # 加密货币 API 模块
-│   ├── ui/               # UI 组件库
-│   ├── eslint-config/    # ESLint 配置
-│   └── typescript-config/ # TypeScript 配置
+│   ├── api/              # Cryptocurrency API module
+│   ├── ui/               # UI component library
+│   ├── eslint-config/    # ESLint configuration
+│   └── typescript-config/ # TypeScript configuration
 ├── node_modules/
 ├── package.json
 ├── turbo.json
 └── README.md
 ```
 
-## 🎨 开发指南
+## 🎨 Development Guidelines
 
-### 代码规范
+### Code Standards
 
-项目遵循严格的代码规范：
-- **SOLID 原则** - 面向对象设计原则
-- **KISS 原则** - 保持简单
-- **DRY 原则** - 避免重复
-- **YAGNI 原则** - 只实现必要功能
+The project follows strict code standards:
+- **SOLID Principles** - Object-oriented design principles
+- **KISS Principle** - Keep it simple
+- **DRY Principle** - Don't repeat yourself
+- **YAGNI Principle** - You ain't gonna need it
 
-### 类型检查
+### Type Checking
 
-所有代码都是 100% TypeScript，启用了严格模式：
+All code is 100% TypeScript with strict mode enabled:
 ```json
 {
   "strict": true,
@@ -171,97 +171,97 @@ crypto-ai/
 }
 ```
 
-### 提交规范
+### Commit Convention
 
-建议使用 Conventional Commits 规范：
+It is recommended to use Conventional Commits specification:
 ```
-feat: 添加新功能
-fix: 修复 bug
-docs: 更新文档
-style: 代码格式调整
-refactor: 代码重构
-test: 添加测试
-chore: 构建工具或依赖更新
+feat: add new feature
+fix: fix bug
+docs: update documentation
+style: code formatting
+refactor: code refactoring
+test: add tests
+chore: build tools or dependency updates
 ```
 
-## 📊 测试验证
+## 📊 Test Verification
 
-### API 模块测试结果
+### API Module Test Results
 
-运行 `bun api:demo` 查看完整功能演示：
+Run `bun api:demo` to see complete feature demonstration:
 
 ```bash
-✅ 基础示例：查询 OKX 的 BTC 价格
-   最新价: 87033.7 USDT
+✅ Basic Example: Query BTC price on OKX
+   Latest Price: 87033.7 USDT
 
-✅ 多币种查询：BTC, ETH, SOL
+✅ Multi-currency Query: BTC, ETH, SOL
 
-✅ 交易所切换：OKX vs Binance
-   价差: $2.87 (0.0033%)
+✅ Exchange Switching: OKX vs Binance
+   Price Difference: $2.87 (0.0033%)
 
-✅ 合约市场：BTC/USDT 永续合约
+✅ Futures Market: BTC/USDT Perpetual Contract
 
-✅ K 线数据：获取 10 个 1 小时 K 线
+✅ K-line Data: Retrieve 10 1-hour K-lines
 
-✅ 错误处理：正确捕获无效交易对
+✅ Error Handling: Correctly capture invalid trading pairs
 
-✅ 支持 2349+ 个交易对
+✅ Supports 2349+ trading pairs
 ```
 
-## 🔮 路线图
+## 🔮 Roadmap
 
-### Phase 1: 数据层 ✅
-- [x] CCXT API 集成
-- [x] 实时价格查询
-- [x] K 线数据获取
-- [x] 多交易所支持
+### Phase 1: Data Layer ✅
+- [x] CCXT API integration
+- [x] Real-time price queries
+- [x] K-line data retrieval
+- [x] Multi-exchange support
 
-### Phase 2: AI 分析 🚧
-- [ ] 价格预测模型
-- [ ] 趋势分析
-- [ ] 异常检测
-- [ ] 智能推荐
+### Phase 2: AI Analysis 🚧
+- [ ] Price prediction model
+- [ ] Trend analysis
+- [ ] Anomaly detection
+- [ ] Intelligent recommendations
 
-### Phase 3: Web 界面 📋
-- [ ] 实时价格展示
-- [ ] 图表可视化
-- [ ] 交易信号面板
-- [ ] 用户设置
+### Phase 3: Web Interface 📋
+- [ ] Real-time price display
+- [ ] Chart visualization
+- [ ] Trading signal dashboard
+- [ ] User settings
 
-### Phase 4: 高级功能 📋
-- [ ] WebSocket 实时推送
-- [ ] 价格预警
-- [ ] 套利机会检测
-- [ ] 历史数据分析
+### Phase 4: Advanced Features 📋
+- [ ] WebSocket real-time push
+- [ ] Price alerts
+- [ ] Arbitrage opportunity detection
+- [ ] Historical data analysis
 
-## 📚 相关文档
+## 📚 Related Documentation
 
-- [API 模块文档](./packages/api/README.md)
-- [Turborepo 文档](https://turborepo.com/docs)
-- [CCXT 文档](https://docs.ccxt.com/)
-- [Next.js 文档](https://nextjs.org/docs)
+- [API Module Documentation](./packages/api/README.md)
+- [Turborepo Documentation](https://turborepo.com/docs)
+- [CCXT Documentation](https://docs.ccxt.com/)
+- [Next.js Documentation](https://nextjs.org/docs)
 
-## 🤝 贡献指南
+## 🤝 Contributing Guide
 
-欢迎提交 Issue 和 Pull Request！
+Issues and Pull Requests are welcome!
 
-### 本地开发
+### Local Development
 
-1. Fork 项目
-2. 创建特性分支: `git checkout -b feature/amazing-feature`
-3. 提交更改: `git commit -m 'feat: add amazing feature'`
-4. 推送分支: `git push origin feature/amazing-feature`
-5. 提交 Pull Request
+1. Fork the project
+2. Create feature branch: `git checkout -b feature/amazing-feature`
+3. Commit changes: `git commit -m 'feat: add amazing feature'`
+4. Push branch: `git push origin feature/amazing-feature`
+5. Submit Pull Request
 
-## 📄 许可证
+## 📄 License
 
 Private - Crypto AI Project
 
-## 🌟 致谢
+## 🌟 Acknowledgments
 
-- [CCXT](https://github.com/ccxt/ccxt) - 统一的加密货币交易所 API
-- [Turborepo](https://turborepo.com/) - 高性能 Monorepo 工具
-- [Bun](https://bun.sh/) - 快速的 JavaScript 运行时
+- [CCXT](https://github.com/ccxt/ccxt) - Unified cryptocurrency exchange API
+- [Turborepo](https://turborepo.com/) - High-performance Monorepo tool
+- [Bun](https://bun.sh/) - Fast JavaScript runtime
 
 ---
 
