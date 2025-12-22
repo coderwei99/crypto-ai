@@ -52,8 +52,6 @@ export default {
     'type-case': [2, 'always', 'lower-case'],
     // scope 必须小写
     'scope-case': [2, 'always', 'lower-case'],
-    // subject 首字母小写
-    'subject-case': [2, 'never', ['upper-case']],
     // header 最大长度 100
     'header-max-length': [2, 'always', 100],
   },
