@@ -2,6 +2,8 @@
 
 > Cryptocurrency AI Analysis Monorepo Project based on Turborepo
 
+[🇨🇳 中文版文档](./README.zh-CN.md) | English
+
 ## 🎯 Project Overview
 
 Crypto AI is a modern cryptocurrency data analysis and AI-assisted platform, using a Monorepo architecture managed by Turborepo, combined with the latest React 19, Next.js 16, and TypeScript technology stack.
