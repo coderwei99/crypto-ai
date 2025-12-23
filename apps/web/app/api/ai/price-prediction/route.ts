@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { generateText, getAIModel, type AIProvider } from "@repo/ai";
+import { generateText, createCustomModel } from "@repo/ai";
 import { ExchangePriceFetcher } from "@repo/api";
 import {
   generatePricePredictionPrompt,
@@ -17,19 +17,12 @@ import {
 export async function POST(request: Request) {
   try {
     const body = await request.json();
-    const {
-      symbol = "BTC/USDT",
-      timeHorizon = "24h",
-      provider = "gemini",
-      model,
-      exchange = "okx",
-    }: {
-      symbol?: string;
-      timeHorizon?: "1h" | "4h" | "24h" | "7d" | "30d";
-      provider?: AIProvider;
-      model?: string;
-      exchange?: "okx" | "binance";
-    } = body;
+    const symbol = body.symbol || "BTC/USDT";
+    const timeHorizon = body.timeHorizon || "24h";
+    const provider = body.provider || "gemini";
+    const model = body.model;
+    const exchange = body.exchange || "okx";
+    const customModel = body.customModel;
 
     console.log(`\n🔮 AI Price Prediction 请求:`);
     console.log(`   Symbol: ${symbol}`);
@@ -92,9 +85,40 @@ export async function POST(request: Request) {
     // Generate AI prompt
     const prompt = generatePricePredictionPrompt(predictionRequest);
 
-    // Get AI model and generate prediction
-    const aiModel = getAIModel(provider, model);
+    // Always use VVEAI custom model
+    let aiModel;
     const startTime = Date.now();
+
+    // Create custom model instance from environment variables
+    const vveaiConfig = {
+      baseUrl: process.env.VVEAI_BASE_URL || "https://api.vveai.com/v1",
+      apiKey: process.env.VVEAI_API_KEY || "",
+      model: process.env.VVEAI_MODEL_NAME || "gpt-4o",
+      temperature: 0.7,
+      maxTokens: 2000,
+    };
+
+    // Validate required environment variables
+    if (!vveaiConfig.apiKey) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: "VVEAI_API_KEY 环境变量未设置。请在 .env.local 文件中配置。",
+          hint: "VVEAI_API_KEY=your_api_key",
+        },
+        { status: 401 },
+      );
+    }
+
+    const customInstance = await createCustomModel(vveaiConfig);
+    aiModel = customInstance.model;
+
+    console.log(`\n🤖 使用配置的自定义模型:`);
+    console.log(`   Base URL: ${vveaiConfig.baseUrl}`);
+    console.log(
+      `   API Key: ${vveaiConfig.apiKey ? vveaiConfig.apiKey.substring(0, 10) + "..." : "未设置"}`,
+    );
+    console.log(`   Model: ${vveaiConfig.model}`);
 
     const { text } = await generateText({
       model: aiModel,
@@ -119,8 +143,8 @@ export async function POST(request: Request) {
       success: true,
       prediction,
       metadata: {
-        provider,
-        model: model || "default",
+        provider: "vveai-custom",
+        model: "gpt-4o",
         timestamp: Date.now(),
         processingTime,
       },
@@ -164,9 +188,15 @@ export async function GET() {
     success: true,
     supportedSymbols: ["BTC/USDT", "ETH/USDT", "SOL/USDT"],
     supportedTimeHorizons: ["1h", "4h", "24h", "7d", "30d"],
-    supportedProviders: ["gemini", "openai", "grok"],
+    supportedProviders: ["gemini", "openai", "grok", "custom"],
     supportedExchanges: ["okx", "binance"],
-    description: "AI-powered cryptocurrency price prediction API",
+    description:
+      "AI-powered cryptocurrency price prediction API - 默认使用VVEAI模型",
+    currentModel: {
+      provider: "vveai-custom",
+      model: "gpt-4o",
+      baseUrl: "https://api.vveai.com/v1",
+    },
   });
 }
 

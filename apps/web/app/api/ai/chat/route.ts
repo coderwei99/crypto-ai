@@ -32,6 +32,7 @@ export async function POST(request: Request) {
 
     // Get AI model
     const aiModel = getAIModel(provider, model)
+    console.log(`   AI Model: ${aiModel}`)
 
     // Generate response
     const startTime = Date.now()

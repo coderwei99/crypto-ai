@@ -2,16 +2,17 @@
  * AI Provider Configuration Module
  *
  * Unified management of multiple AI provider configurations and initialization
- * Currently supported: Google Gemini
- * Future support: OpenAI, Grok (xAI)
+ * Supported: Google Gemini, OpenAI, Grok (xAI)
  */
 
-import { google } from '@ai-sdk/google';
+import { google } from "@ai-sdk/google";
+import { openai } from "@ai-sdk/openai";
+import { xai } from "@ai-sdk/xai";
 
 /**
  * Supported AI provider types
  */
-export type AIProvider = 'gemini' | 'openai' | 'grok';
+export type AIProvider = "gemini" | "openai" | "grok";
 
 /**
  * AI model configuration interface
@@ -26,9 +27,9 @@ export interface AIModelConfig {
  * Default model configuration
  */
 export const DEFAULT_MODELS: Record<AIProvider, string> = {
-  gemini: 'gemini-2.0-flash-exp',
-  openai: 'gpt-4o-mini',
-  grok: 'grok-beta',
+  gemini: "gemini-2.0-flash-exp",
+  openai: "gpt-4o-mini",
+  grok: "grok-beta",
 };
 
 /**
@@ -48,24 +49,32 @@ export function getAIModel(provider: AIProvider, modelName?: string) {
   const model = modelName || DEFAULT_MODELS[provider];
 
   switch (provider) {
-    case 'gemini': {
+    case "gemini": {
       const apiKey = process.env.GOOGLE_GENERATIVE_AI_API_KEY;
       if (!apiKey) {
         throw new Error(
-          'GOOGLE_GENERATIVE_AI_API_KEY 未设置。请在 .env.local 中配置 API Key。'
+          "GOOGLE_GENERATIVE_AI_API_KEY 未设置。请在 .env.local 中配置 API Key。",
         );
       }
       return google(model);
     }
 
-    case 'openai': {
-      // Future implementation
-      throw new Error('OpenAI provider 尚未实现，敬请期待');
+    case "openai": {
+      const apiKey = process.env.OPENAI_API_KEY;
+      if (!apiKey) {
+        throw new Error(
+          "OPENAI_API_KEY 未设置。请在 .env.local 中配置 API Key。",
+        );
+      }
+      return openai(model);
     }
 
-    case 'grok': {
-      // Future implementation
-      throw new Error('Grok provider 尚未实现，敬请期待');
+    case "grok": {
+      const apiKey = process.env.XAI_API_KEY;
+      if (!apiKey) {
+        throw new Error("XAI_API_KEY 未设置。请在 .env.local 中配置 API Key。");
+      }
+      return xai(model);
     }
 
     default: {
@@ -82,11 +91,11 @@ export function getAIModel(provider: AIProvider, modelName?: string) {
  */
 export function hasAPIKey(provider: AIProvider): boolean {
   switch (provider) {
-    case 'gemini':
+    case "gemini":
       return !!process.env.GOOGLE_GENERATIVE_AI_API_KEY;
-    case 'openai':
+    case "openai":
       return !!process.env.OPENAI_API_KEY;
-    case 'grok':
+    case "grok":
       return !!process.env.XAI_API_KEY;
     default:
       return false;
@@ -99,6 +108,6 @@ export function hasAPIKey(provider: AIProvider): boolean {
  * @returns List of providers with configured API Keys
  */
 export function getAvailableProviders(): AIProvider[] {
-  const providers: AIProvider[] = ['gemini', 'openai', 'grok'];
-  return providers.filter(provider => hasAPIKey(provider));
+  const providers: AIProvider[] = ["gemini", "openai", "grok"];
+  return providers.filter((provider) => hasAPIKey(provider));
 }
