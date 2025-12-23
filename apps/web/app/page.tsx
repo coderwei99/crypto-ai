@@ -579,6 +579,7 @@ export default function Home() {
           <div style={{ display: "flex", gap: "10px", alignItems: "center" }}>
             <select
               id="timeHorizon"
+              defaultValue="24h"
               style={{
                 padding: "8px 12px",
                 fontSize: "14px",
@@ -600,9 +601,7 @@ export default function Home() {
             >
               <option value="1h">1小时</option>
               <option value="4h">4小时</option>
-              <option value="24h" selected>
-                24小时
-              </option>
+              <option value="24h">24小时</option>
               <option value="7d">7天</option>
               <option value="30d">30天</option>
             </select>
