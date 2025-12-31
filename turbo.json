@@ -1,6 +1,14 @@
 {
   "$schema": "https://turborepo.com/schema.json",
   "ui": "tui",
+  "globalEnv": [
+    "GOOGLE_GENERATIVE_AI_API_KEY",
+    "OPENAI_API_KEY",
+    "XAI_API_KEY",
+    "VVEAI_BASE_URL",
+    "VVEAI_API_KEY",
+    "VVEAI_MODEL_NAME"
+  ],
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
