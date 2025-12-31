@@ -1,48 +1,48 @@
-import * as ccxt from 'ccxt';
+import * as ccxt from 'ccxt'
 
 /**
  * Ticker data interface
  */
 export interface Ticker {
   /** Latest trade price */
-  last: number;
+  last: number
   /** Best bid price */
-  bid: number;
+  bid: number
   /** Best ask price */
-  ask: number;
+  ask: number
   /** 24-hour trading volume */
-  volume: number;
+  volume: number
   /** Timestamp */
-  timestamp: number;
+  timestamp: number
 }
 
 /**
  * Error response interface
  */
 export interface ErrorResponse {
-  error: string;
+  error: string
 }
 
 /**
  * Price query result type
  */
-export type PriceResult = Ticker | ErrorResponse;
+export type PriceResult = Ticker | ErrorResponse
 
 /**
  * Supported exchange types
  */
-export type SupportedExchange = 'okx' | 'binance';
+export type SupportedExchange = 'okx' | 'binance'
 
 /**
  * Constructor options interface
  */
 export interface ExchangePriceFetcherOptions {
   /** Exchange name, defaults to 'okx' */
-  exchangeName?: SupportedExchange;
+  exchangeName?: SupportedExchange
   /** API key (reserved, currently not required) */
-  apiKey?: string;
+  apiKey?: string
   /** API secret (reserved, currently not required) */
-  secret?: string;
+  secret?: string
 }
 
 /**
@@ -63,8 +63,8 @@ export interface ExchangePriceFetcherOptions {
  * ```
  */
 export class ExchangePriceFetcher {
-  private exchange: ccxt.Exchange;
-  private exchangeName: SupportedExchange;
+  private exchange: ccxt.Exchange
+  private exchangeName: SupportedExchange
 
   /**
    * Create an exchange price fetcher instance
@@ -93,31 +93,27 @@ export class ExchangePriceFetcher {
    * ```
    */
   constructor(options: ExchangePriceFetcherOptions = {}) {
-    const { exchangeName = 'okx', apiKey, secret } = options;
-    this.exchangeName = exchangeName;
+    const { exchangeName = 'okx', apiKey, secret } = options
+    this.exchangeName = exchangeName
 
     // Validate if exchange is supported
     if (!['okx', 'binance'].includes(exchangeName)) {
-      throw new Error(
-        `不支持的交易所: ${exchangeName}。当前仅支持: okx, binance`
-      );
+      throw new Error(`不支持的交易所: ${exchangeName}。当前仅支持: okx, binance`)
     }
 
     try {
       // Dynamically create exchange instance
-      const ExchangeClass = ccxt[exchangeName as keyof typeof ccxt] as typeof ccxt.Exchange;
+      const ExchangeClass = ccxt[exchangeName as keyof typeof ccxt] as typeof ccxt.Exchange
 
       this.exchange = new ExchangeClass({
         apiKey,
         secret,
         enableRateLimit: true, // Enable rate limit protection
-      });
+      })
 
-      console.log(`✓ 成功初始化交易所: ${exchangeName.toUpperCase()}`);
+      console.log(`✓ 成功初始化交易所: ${exchangeName.toUpperCase()}`)
     } catch (error) {
-      throw new Error(
-        `初始化交易所失败: ${error instanceof Error ? error.message : String(error)}`
-      );
+      throw new Error(`初始化交易所失败: ${error instanceof Error ? error.message : String(error)}`)
     }
   }
 
@@ -136,13 +132,11 @@ export class ExchangePriceFetcher {
    */
   async initialize(): Promise<void> {
     try {
-      console.log(`正在加载 ${this.exchangeName.toUpperCase()} 市场数据...`);
-      await this.exchange.loadMarkets();
-      console.log(`✓ 市场数据加载完成，共 ${Object.keys(this.exchange.markets).length} 个交易对`);
+      console.log(`正在加载 ${this.exchangeName.toUpperCase()} 市场数据...`)
+      await this.exchange.loadMarkets()
+      console.log(`✓ 市场数据加载完成，共 ${Object.keys(this.exchange.markets).length} 个交易对`)
     } catch (error) {
-      throw new Error(
-        `加载市场失败: ${error instanceof Error ? error.message : String(error)}`
-      );
+      throw new Error(`加载市场失败: ${error instanceof Error ? error.message : String(error)}`)
     }
   }
 
@@ -178,24 +172,22 @@ export class ExchangePriceFetcher {
     try {
       // Automatically load markets if not loaded yet
       if (!this.exchange.markets || Object.keys(this.exchange.markets).length === 0) {
-        await this.initialize();
+        await this.initialize()
       }
 
       // Validate if trading pair exists
       if (!this.exchange.markets[symbol]) {
         return {
           error: `交易对不存在: ${symbol}。请检查符号格式是否正确。${
-            isFutures
-              ? '合约格式示例: BTC/USDT:USDT'
-              : '现货格式示例: BTC/USDT'
-          }`
-        };
+            isFutures ? '合约格式示例: BTC/USDT:USDT' : '现货格式示例: BTC/USDT'
+          }`,
+        }
       }
 
-      console.log(`正在查询 ${this.exchangeName.toUpperCase()} ${symbol} 价格...`);
+      console.log(`正在查询 ${this.exchangeName.toUpperCase()} ${symbol} 价格...`)
 
       // Call CCXT fetchTicker method
-      const ticker = await this.exchange.fetchTicker(symbol);
+      const ticker = await this.exchange.fetchTicker(symbol)
 
       // Extract key fields
       const result: Ticker = {
@@ -204,19 +196,18 @@ export class ExchangePriceFetcher {
         ask: ticker.ask ?? 0,
         volume: ticker.baseVolume ?? 0,
         timestamp: ticker.timestamp ?? Date.now(),
-      };
+      }
 
-      console.log(`✓ 查询成功: ${symbol} = ${result.last}`);
-      return result;
-
+      console.log(`✓ 查询成功: ${symbol} = ${result.last}`)
+      return result
     } catch (error) {
       // Network error or API error
-      const errorMessage = error instanceof Error ? error.message : String(error);
-      console.error(`✗ 查询失败:`, errorMessage);
+      const errorMessage = error instanceof Error ? error.message : String(error)
+      console.error(`✗ 查询失败:`, errorMessage)
 
       return {
         error: `查询价格失败: ${errorMessage}`,
-      };
+      }
     }
   }
 
@@ -245,35 +236,31 @@ export class ExchangePriceFetcher {
    */
   async switchExchange(newExchangeName: SupportedExchange): Promise<void> {
     if (!['okx', 'binance'].includes(newExchangeName)) {
-      throw new Error(
-        `不支持的交易所: ${newExchangeName}。当前仅支持: okx, binance`
-      );
+      throw new Error(`不支持的交易所: ${newExchangeName}。当前仅支持: okx, binance`)
     }
 
     if (newExchangeName === this.exchangeName) {
-      console.log(`已经在使用 ${newExchangeName.toUpperCase()}，无需切换`);
-      return;
+      console.log(`已经在使用 ${newExchangeName.toUpperCase()}，无需切换`)
+      return
     }
 
     try {
-      console.log(`正在从 ${this.exchangeName.toUpperCase()} 切换到 ${newExchangeName.toUpperCase()}...`);
+      console.log(`正在从 ${this.exchangeName.toUpperCase()} 切换到 ${newExchangeName.toUpperCase()}...`)
 
       // Create new exchange instance
-      const ExchangeClass = ccxt[newExchangeName as keyof typeof ccxt] as typeof ccxt.Exchange;
+      const ExchangeClass = ccxt[newExchangeName as keyof typeof ccxt] as typeof ccxt.Exchange
       this.exchange = new ExchangeClass({
         enableRateLimit: true,
-      });
+      })
 
-      this.exchangeName = newExchangeName;
+      this.exchangeName = newExchangeName
 
       // Load market data for the new exchange
-      await this.initialize();
+      await this.initialize()
 
-      console.log(`✓ 成功切换到 ${newExchangeName.toUpperCase()}`);
+      console.log(`✓ 成功切换到 ${newExchangeName.toUpperCase()}`)
     } catch (error) {
-      throw new Error(
-        `切换交易所失败: ${error instanceof Error ? error.message : String(error)}`
-      );
+      throw new Error(`切换交易所失败: ${error instanceof Error ? error.message : String(error)}`)
     }
   }
 
@@ -289,7 +276,7 @@ export class ExchangePriceFetcher {
    * ```
    */
   getCurrentExchange(): SupportedExchange {
-    return this.exchangeName;
+    return this.exchangeName
   }
 
   /**
@@ -308,9 +295,9 @@ export class ExchangePriceFetcher {
    */
   getSupportedSymbols(): string[] {
     if (!this.exchange.markets) {
-      return [];
+      return []
     }
-    return Object.keys(this.exchange.markets);
+    return Object.keys(this.exchange.markets)
   }
 
   /**
@@ -336,18 +323,18 @@ export class ExchangePriceFetcher {
   ): Promise<Array<[number, number, number, number, number, number]>> {
     try {
       if (!this.exchange.markets || Object.keys(this.exchange.markets).length === 0) {
-        await this.initialize();
+        await this.initialize()
       }
 
-      console.log(`正在获取 ${symbol} ${timeframe} K线数据...`);
-      const ohlcv = await this.exchange.fetchOHLCV(symbol, timeframe, undefined, limit);
-      console.log(`✓ 获取成功，共 ${ohlcv.length} 条数据`);
+      console.log(`正在获取 ${symbol} ${timeframe} K线数据...`)
+      const ohlcv = await this.exchange.fetchOHLCV(symbol, timeframe, undefined, limit)
+      console.log(`✓ 获取成功，共 ${ohlcv.length} 条数据`)
 
-      return ohlcv as Array<[number, number, number, number, number, number]>;
+      return ohlcv as Array<[number, number, number, number, number, number]>
     } catch (error) {
-      const errorMessage = error instanceof Error ? error.message : String(error);
-      console.error(`✗ 获取 K 线失败:`, errorMessage);
-      throw new Error(`获取 K 线数据失败: ${errorMessage}`);
+      const errorMessage = error instanceof Error ? error.message : String(error)
+      console.error(`✗ 获取 K 线失败:`, errorMessage)
+      throw new Error(`获取 K 线数据失败: ${errorMessage}`)
     }
   }
 }
