@@ -163,7 +163,7 @@ export default function Home() {
 
     fetchBTCPrice();
     fetchOHLCVData();
-    testAI();
+    // testAI();
   }, []);
 
   // AI Price Prediction function
