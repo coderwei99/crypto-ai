@@ -182,7 +182,7 @@ export default function Home() {
         body: JSON.stringify({
           symbol: "BTC/USDT",
           timeHorizon,
-          provider: "gemini",
+          provider: "custom", // 使用 VVEAI 自定义模型
           exchange: "okx",
         }),
       });
